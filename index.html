@@ -670,6 +670,7 @@ nav a[aria-current="page"] {
 
 </style>
 
+<link rel="stylesheet" href="research-nav.css">
 </head>
 
 <body>
@@ -678,16 +679,7 @@ nav a[aria-current="page"] {
      NAVIGATION BAR
      ======================================== -->
 
-<nav aria-label="Main navigation">
-    <b>TRA / RESEARCH &amp; DESIGN</b>
-    <div>
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="research.html">Research Projects</a>
-        <a href="achievements.html">Achievements and Recognitions</a>
-        <a href="publications.html">Publications</a>
-        <a href="leadership.html">Leadership</a>
-    </div>
-</nav>
+<nav aria-label="Main navigation"><b>TRA / RESEARCH &amp; DESIGN</b><div><a href="index.html" aria-current="page">Home</a><div class="research-menu"><a href="research.html" class="research-link">Research Projects</a><details class="research-dropdown"><summary aria-label="Show research projects">▾</summary><div class="research-dropdown-list"><a href="babybelt.html">BabyBelt : A Low-Cost Uterine Contraction and Fetal Heart Rate Monitoring System</a><a href="radtextaid.html">AI driven Chest Xray Report Generation Assistance</a><a href="bci-glove.html">BCI driven Soft-Robotics Gloves for Neural Rehabilitation</a><a href="ppg-sensor.html">PPG Conformable Sensor and CAB Percentage Detection Model</a></div></details></div><a href="achievements.html">Achievements and Recognitions</a><a href="publications.html">Publications</a><a href="leadership.html">Leadership</a></div></nav>
 
 <main>
 
@@ -743,7 +735,7 @@ nav a[aria-current="page"] {
         </div>
 
         <figcaption>
-            Engineer · Researcher · Tinkerer
+             Engineer · Researcher · Tinkerer
         </figcaption>
 
         <!-- CONTACT AND ACADEMIC PROFILES -->
