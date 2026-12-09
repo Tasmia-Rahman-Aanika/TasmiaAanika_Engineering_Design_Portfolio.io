@@ -1,10 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Tasmia Rahman Aanika — Engineering & Research</title>
+
 <style>
+
+/* ========================================
+   GLOBAL COLORS AND SETTINGS
+   ======================================== */
+
 :root {
     --red: #c8102e;
     --blue: #2356a8;
@@ -26,8 +35,8 @@ body {
     margin: 0;
     background: var(--white);
     color: var(--black);
-    font: 16px/1.75 system-ui, -apple-system, BlinkMacSystemFont,
-          "Segoe UI", sans-serif;
+    font: 16px/1.75 system-ui, -apple-system,
+          BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 main {
@@ -36,9 +45,9 @@ main {
     padding: 28px 48px;
 }
 
-/* =========================
+/* ========================================
    NAVIGATION
-   ========================= */
+   ======================================== */
 
 nav {
     position: sticky;
@@ -74,17 +83,20 @@ nav a:hover {
     color: var(--red);
 }
 
-/* =========================
+/* ========================================
    HERO SECTION
-   ========================= */
+   ======================================== */
 
 .hero {
-    background: linear-gradient(135deg, #050505, #111 45%, #242424);
+    background: linear-gradient(
+        135deg, #050505, #111 45%, #242424
+    );
     color: #fff;
     border-left: 9px solid var(--red);
     padding: clamp(28px, 5.5vw, 72px);
     display: grid;
-    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    grid-template-columns:
+        minmax(0, 1.8fr) minmax(0, 1fr);
     align-items: center;
     gap: clamp(24px, 4vw, 56px);
     min-height: 480px;
@@ -132,15 +144,16 @@ h1 {
     text-decoration: none;
     font-weight: 700;
     font-size: 14px;
+    transition: background .2s ease;
 }
 
 .cta:hover {
     background: #a30c25;
 }
 
-/* =========================
+/* ========================================
    PROFILE PHOTOGRAPH
-   ========================= */
+   ======================================== */
 
 .portrait {
     margin: 0;
@@ -195,39 +208,85 @@ h1 {
     text-align: center;
 }
 
-/* =========================
-   ACHIEVEMENT BANNER
-   ========================= */
+/* ========================================
+   EDUCATION & ACHIEVEMENT BANNERS
+   ======================================== */
 
-.metrics {
+.summary-section {
+    margin: 24px 0;
+}
+
+.summary-label {
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .10em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+    color: var(--blue);
+}
+
+.summary-row {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
-    background: linear-gradient(135deg, #f0f2f4, #e3e7eb);
-    padding: 25px 30px;
+    padding: 28px 30px;
+}
+
+.affiliation-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: linear-gradient(135deg, #f5f6f8, #e7ebef);
     border-left: 4px solid var(--blue);
-    margin: 24px 0 0;
 }
 
-.metrics div {
-    font-size: 13px;
+.achievement-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: linear-gradient(135deg, #f7f7f8, #e7ebef);
+    border-left: 4px solid var(--red);
 }
 
-.metrics strong {
-    display: block;
-    font-size: clamp(26px, 3vw, 40px);
-    letter-spacing: -.05em;
+.achievement-label {
+    color: var(--red);
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+}
+
+.summary-logo {
+    width: 80px;
+    height: 85px;
+    object-fit: contain;
+    flex-shrink: 0;
+    padding: 8px;
+    background: #fff;
+    border-radius: 8px;
+}
+
+.summary-item h3 {
+    font-size: clamp(19px, 2vw, 26px);
     line-height: 1.2;
+    letter-spacing: -.035em;
+    margin: 0 0 6px;
 }
 
-/* =========================
-   INTRODUCTION SECTION
-   ========================= */
-
-.intro {
-    margin: 65px 0 40px;
-    width: 100%;
+.summary-item p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
 }
+
+.summary-item small {
+    display: block;
+    color: #626871;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* ========================================
+   COMMON SECTION HEADINGS
+   ======================================== */
 
 .section-heading {
     border-bottom: 1px solid #c0c0c0;
@@ -242,7 +301,164 @@ h1 {
     margin: 10px 0 0;
 }
 
-/* Full-width introduction layout */
+/* ========================================
+   ABOUT ME SECTION
+   ======================================== */
+
+.about-section {
+    margin: 65px 0 40px;
+    width: 100%;
+}
+
+.about-subheading {
+    font-size: 26px;
+    letter-spacing: -.025em;
+    margin: 35px 0 12px;
+    padding: 14px 22px;
+}
+
+.education-heading {
+    background: #edf2f9;
+    color: var(--blue);
+    border-left: 5px solid var(--blue);
+}
+
+.research-heading {
+    background: #faf0f2;
+    color: var(--red);
+    border-left: 5px solid var(--red);
+}
+
+/* Education and Research Experience Entries */
+
+.background-entry {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+    padding: 28px 18px;
+    border-bottom: 1px solid #e0e3e7;
+    transition: background .2s ease;
+}
+
+.background-entry:hover {
+    background: #f7f8fa;
+}
+
+.background-logo {
+    width: 80px;
+    height: 90px;
+    object-fit: contain;
+    background: #fff;
+    padding: 6px;
+    border-radius: 6px;
+}
+
+.entry-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+.entry-heading h3 {
+    margin: 0;
+    font-size: 21px;
+    color: #111;
+    letter-spacing: -.025em;
+    line-height: 1.35;
+}
+
+.entry-date {
+    display: inline-block;
+    background: #e7ebef;
+    color: #454b54;
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.entry-institution {
+    color: var(--blue);
+    font-weight: 600;
+    font-size: 15px;
+    margin: 6px 0;
+}
+
+.entry-location {
+    color: #777;
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.background-entry ul {
+    padding-left: 19px;
+    margin: 12px 0 0;
+    font-size: 15px;
+}
+
+.background-entry li {
+    margin-bottom: 6px;
+}
+
+.research-entry .entry-institution {
+    color: #a81029;
+}
+
+/* ========================================
+   CURRICULUM VITAE BANNER
+   ======================================== */
+
+.cv-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    padding: 30px;
+    margin-top: 35px;
+    background: linear-gradient(135deg, #090909, #252525);
+    border-left: 5px solid var(--red);
+    color: #fff;
+}
+
+.cv-banner h3 {
+    font-size: 25px;
+    margin: 0 0 5px;
+    letter-spacing: -.03em;
+}
+
+.cv-banner p {
+    color: #c0c0c0;
+    font-size: 14px;
+    margin: 0;
+}
+
+.cv-button {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 650;
+    padding: 12px 22px;
+    text-decoration: none;
+    transition: background .2s ease;
+}
+
+.cv-button:hover {
+    background: #a30c25;
+}
+
+/* ========================================
+   INTRODUCTION & RESEARCH MOTIVATION
+   ======================================== */
+
+.intro {
+    margin: 65px 0 40px;
+    width: 100%;
+}
 
 .intro-layout {
     display: block;
@@ -271,9 +487,9 @@ h1 {
     letter-spacing: -.02em;
 }
 
-/* =========================
-   LINKS
-   ========================= */
+/* ========================================
+   LINKS AND ACCESSIBILITY
+   ======================================== */
 
 a:focus-visible {
     outline: 3px solid var(--blue);
@@ -292,11 +508,22 @@ a:focus-visible {
     color: var(--blue);
 }
 
-/* =========================
+/* ========================================
    TABLET RESPONSIVENESS
-   ========================= */
+   ======================================== */
+
+@media (max-width: 1050px) {
+
+    .summary-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+}
 
 @media (max-width: 850px) {
+
     main {
         padding: 22px;
     }
@@ -305,19 +532,35 @@ a:focus-visible {
         grid-template-columns: 1fr 0.65fr;
         padding: 30px;
     }
+
+    .summary-row {
+        padding: 22px;
+        gap: 18px;
+    }
+
+    .summary-logo {
+        width: 65px;
+        height: 75px;
+    }
+
 }
 
-/* =========================
+/* ========================================
    MOBILE RESPONSIVENESS
-   ========================= */
+   ======================================== */
 
 @media (max-width: 650px) {
+
     main {
         padding: 16px;
     }
 
     nav {
         padding: 12px 16px;
+    }
+
+    nav div {
+        gap: 12px;
     }
 
     .hero {
@@ -330,50 +573,781 @@ a:focus-visible {
         justify-self: center;
     }
 
-    .metrics {
-        grid-template-columns: 1fr;
-        gap: 18px;
+    .hero h1 {
+        font-size: clamp(38px, 9vw, 58px);
     }
 
+    .affiliation-row,
+    .achievement-row {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-item {
+        flex-direction: row;
+        align-items: center;
+        padding: 10px 0;
+    }
+
+    .summary-row {
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .summary-logo {
+        width: 65px;
+        height: 75px;
+    }
+
+    .about-section,
     .intro {
         margin-top: 40px;
     }
 
-    .hero h1 {
-        font-size: clamp(38px, 9vw, 58px);
+    .background-entry {
+        grid-template-columns: 55px minmax(0, 1fr);
+        gap: 15px;
+        padding: 22px 5px;
     }
+
+    .background-logo {
+        width: 50px;
+        height: 60px;
+        padding: 3px;
+    }
+
+    .entry-heading {
+        display: block;
+    }
+
+    .entry-heading h3 {
+        font-size: 18px;
+    }
+
+    .entry-date {
+        margin-top: 8px;
+    }
+
+    .about-subheading {
+        font-size: 23px;
+        padding: 12px 16px;
+    }
+
+    .cv-banner {
+        padding: 22px;
+    }
+
 }
+
 </style>
+
 </head>
+
 <body>
-<nav aria-label="Main navigation"><b>TRA / RESEARCH &amp; DESIGN</b><div><a href="#work">Work</a><a href="#about">About</a><a href="https://sites.google.com/view/tasmia-rahman-aanika-portfolio/home">Publications</a><a href="https://sites.google.com/view/tasmia-rahman-aanika-portfolio/home">Workbench</a></div></nav>
+
+<!-- ========================================
+     NAVIGATION BAR
+     ======================================== -->
+
+<nav aria-label="Main navigation">
+
+    <b>TRA / RESEARCH &amp; DESIGN</b>
+
+    <div>
+
+        <a href="#work">Work</a>
+
+        <a href="#about">About</a>
+
+        <a href="#motivation">Research Motivation</a>
+
+        <a href="https://sites.google.com/view/tasmia-rahman-aanika-portfolio/home">
+            Publications
+        </a>
+
+        <a href="https://sites.google.com/view/tasmia-rahman-aanika-portfolio/home">
+            Workbench
+        </a>
+
+        <a href="cv.html">CV</a>
+
+    </div>
+
+</nav>
+
 <main>
+
+<!-- ========================================
+     HERO SECTION
+     ======================================== -->
+
 <header class="hero">
-<div>
-<small class="eyebrow">Biomedical engineer · Researcher · Tinkerer</small>
-<h1>Tasmia Rahman Aanika</h1>
-<h2>Engineering at the interface of human biology and intelligent machines.</h2>
-<p>I am a Biomedical Engineer, Researcher, and Tinkerer working at the intersection of Biomedical Engineering, Electrical and Electronic Engineering, and Artificial Intelligence to develop intelligent, accessible, and human-centered healthcare technologies.</p>
-<a class="cta" href="#work">Explore selected research ↓</a>
-</div>
-<figure class="portrait"><div class="portrait-frame"><div class="portrait-placeholder">Portrait photograph<br>Upload profile.jpg to the repository</div><img src="TasmiaAanika_Portfolio.jpeg" alt="Tasmia Rahman Aanika" onerror="this.hidden=true;this.style.display='none'"></div><figcaption>01 / Engineer · Researcher · Tinkerer</figcaption></figure>
+
+    <div>
+
+        <small class="eyebrow">
+            Biomedical engineer · Researcher · Tinkerer
+        </small>
+
+        <h1>Tasmia Rahman Aanika</h1>
+
+        <h2>
+            Engineering at the interface of human
+            biology and intelligent machines.
+        </h2>
+
+        <p>
+            I am a Biomedical Engineer, Researcher,
+            and Tinkerer working at the intersection
+            of Biomedical Engineering, Electrical and
+            Electronic Engineering, and Artificial
+            Intelligence to develop intelligent,
+            accessible, and human-centered
+            healthcare technologies.
+        </p>
+
+        <a class="cta" href="#work">
+            Explore selected research ↓
+        </a>
+
+    </div>
+
+    <figure class="portrait">
+
+        <div class="portrait-frame">
+
+            <div class="portrait-placeholder">
+                Portrait photograph
+            </div>
+
+            <img
+                src="TasmiaAanika_Portfolio.jpeg"
+                alt="Tasmia Rahman Aanika"
+                onerror="this.hidden=true;this.style.display='none'"
+            >
+
+        </div>
+
+        <figcaption>
+            01 / Engineer · Researcher · Tinkerer
+        </figcaption>
+
+    </figure>
+
 </header>
-<section class="metrics" aria-label="Selected achievements"><div><strong>Rice360</strong>Crystal Sea Award · 2023</div><div><strong>AAAI 2025</strong>GenAI4Health workshop</div><div><strong>BUET</strong>B.Sc. Biomedical Engineering</div></section>
-<section class="intro" id="about">
-<div class="section-heading"><small class="eyebrow">01 / About me</small><h2>Introduction and Research/Engineering Motivation</h2></div>
-<div class="intro-layout">
-<div class="intro-copy">
-<h3>What drives my research</h3>
-<p>Growing up in Bangladesh, I have witnessed firsthand how limited resources and access to advanced medical technologies can impact healthcare delivery. These experiences have shaped my research philosophy: accessibility should not be an afterthought, but a fundamental design constraint that drives innovation.</p>
-<h3>From sensing to physical interaction</h3>
-<p>With a foundation in Biomedical Engineering from Bangladesh University of Engineering and Technology (BUET), my research explores the development of non-invasive, adaptive, and conformable interfaces that enable meaningful interactions between the human body and intelligent machines. My work spans flexible and wearable sensors, biomedical instrumentation, intelligent IoT systems, brain-computer interfaces, soft robotics, and healthcare AI.</p>
-<p>From developing Velostat-based maternal monitoring systems and fetal auscultation sensors to exploring conformable optical sensing for cardiovascular assessment and brain-controlled soft robotic systems for motor rehabilitation, I am fascinated by the process of transforming biological signals into actionable information and physical interactions.</p>
-<h3>Intelligence for healthcare</h3>
-<p>Alongside hardware development, I explore deep learning, predictive modeling, multimodal learning, and biomedical signal and image processing. My research involves leveraging CNNs, Vision-Language Models, and emerging learning architectures for disease detection, localization, automated clinical report generation, and reliable AI-assisted diagnostics.</p>
-</div></div>
+
+
+<!-- ========================================
+     EDUCATION & RESEARCH AFFILIATIONS
+     ======================================== -->
+
+<section class="summary-section">
+
+    <h2 class="summary-label">
+        Education &amp; Research Affiliations
+    </h2>
+
+    <div class="summary-row affiliation-row">
+
+        <!-- VIQARUNNISA -->
+
+        <div class="summary-item">
+
+            <img
+                src="logos/viqarunnisa.png"
+                alt="Viqarunnisa Noon School and College Logo"
+                class="summary-logo"
+            >
+
+            <div>
+
+                <h3>Viqarunnisa</h3>
+
+                <p>
+                    Secondary &amp; Higher Secondary Education
+                </p>
+
+                <small>2006 – 2018</small>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUET -->
+
+        <div class="summary-item">
+
+            <img
+                src="logos/buet.png"
+                alt="BUET Logo"
+                class="summary-logo"
+            >
+
+            <div>
+
+                <h3>BUET</h3>
+
+                <p>B.Sc. Biomedical Engineering</p>
+
+                <small>2019 – 2024</small>
+
+            </div>
+
+        </div>
+
+
+        <!-- BRAC UNIVERSITY -->
+
+        <div class="summary-item">
+
+            <img
+                src="logos/brac.png"
+                alt="BRAC University Logo"
+                class="summary-logo"
+            >
+
+            <div>
+
+                <h3>BRAC University</h3>
+
+                <p>Graduate Research Assistant</p>
+
+                <small>2025</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
-<!-- Add your future project sections here. Temporary links use the original portfolio until separate pages are built. -->
-<section class="future-links" aria-label="Research navigation"><div id="work"><a href="https://sites.google.com/view/tasmia-rahman-aanika-portfolio/home">Explore my existing research portfolio →</a></div></section>
+
+
+<!-- ========================================
+     SELECTED ACHIEVEMENTS & RESEARCH OUTPUTS
+     ======================================== -->
+
+<section class="summary-section">
+
+    <h2 class="summary-label achievement-label">
+        Selected Achievements &amp; Research Outputs
+    </h2>
+
+    <div class="summary-row achievement-row">
+
+        <!-- RICE360 AWARD -->
+
+        <div class="summary-item">
+
+            <img
+                src="logos/rice360.png"
+                alt="Rice360 Logo"
+                class="summary-logo"
+            >
+
+            <div>
+
+                <h3>Rice360</h3>
+
+                <p>
+                    <strong>Crystal Sea Award</strong>
+                </p>
+
+                <p>
+                    Global Health Technologies
+                    Design Competition
+                </p>
+
+                <small>Rice University · 2023</small>
+
+            </div>
+
+        </div>
+
+
+        <!-- AAAI PUBLICATION -->
+
+        <div class="summary-item">
+
+            <img
+                src="logos/aaai.png"
+                alt="AAAI Logo"
+                class="summary-logo"
+            >
+
+            <div>
+
+                <h3>AAAI 2025</h3>
+
+                <p>
+                    <strong>RadTextAid</strong>
+                </p>
+
+                <p>
+                    AI-assisted Chest X-ray
+                    Report Generation
+                </p>
+
+                <small>GenAI4Health Workshop</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================
+     ABOUT ME
+     ======================================== -->
+
+<section class="about-section" id="about">
+
+    <div class="section-heading">
+
+        <small class="eyebrow">
+            01 / Academic &amp; Professional Background
+        </small>
+
+        <h2>About Me</h2>
+
+    </div>
+
+
+    <!-- ========================================
+         EDUCATION
+         ======================================== -->
+
+    <h3 class="about-subheading education-heading">
+        Education
+    </h3>
+
+
+    <!-- BUET -->
+
+    <div class="background-entry">
+
+        <img
+            src="logos/buet.png"
+            class="background-logo"
+            alt="BUET Logo"
+        >
+
+        <div>
+
+            <div class="entry-heading">
+
+                <h3>
+                    Bangladesh University of Engineering
+                    and Technology (BUET)
+                </h3>
+
+                <span class="entry-date">
+                    April 2019 – July 2024
+                </span>
+
+            </div>
+
+            <p class="entry-institution">
+                Bachelor of Science (B.Sc.)
+                in Biomedical Engineering
+            </p>
+
+            <p class="entry-location">
+                Dhaka, Bangladesh
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- HIGHER SECONDARY EDUCATION -->
+
+    <div class="background-entry">
+
+        <img
+            src="logos/viqarunnisa.png"
+            class="background-logo"
+            alt="Viqarunnisa Logo"
+        >
+
+        <div>
+
+            <div class="entry-heading">
+
+                <h3>
+                    Viqarunnisa Noon School and College
+                </h3>
+
+                <span class="entry-date">
+                    July 2016 – August 2018
+                </span>
+
+            </div>
+
+            <p class="entry-institution">
+                Higher Secondary Certificate (HSC)
+            </p>
+
+            <p class="entry-location">
+                Dhaka, Bangladesh
+            </p>
+
+            <ul>
+                <li>Talentpool Scholarship</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- SECONDARY EDUCATION -->
+
+    <div class="background-entry">
+
+        <img
+            src="logos/viqarunnisa.png"
+            class="background-logo"
+            alt="Viqarunnisa Logo"
+        >
+
+        <div>
+
+            <div class="entry-heading">
+
+                <h3>
+                    Viqarunnisa Noon School and College
+                </h3>
+
+                <span class="entry-date">
+                    January 2006 – May 2016
+                </span>
+
+            </div>
+
+            <p class="entry-institution">
+                Secondary School Certificate (SSC)
+            </p>
+
+            <p class="entry-location">
+                Dhaka, Bangladesh
+            </p>
+
+            <ul>
+                <li>General Scholarship</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         RESEARCH EXPERIENCE
+         ======================================== -->
+
+    <h3 class="about-subheading research-heading">
+        Research Experience
+    </h3>
+
+
+    <!-- INDEPENDENT RESEARCH -->
+
+    <div class="background-entry research-entry">
+
+        <img
+            src="logos/brac.png"
+            class="background-logo"
+            alt="BRAC University Logo"
+        >
+
+        <div>
+
+            <div class="entry-heading">
+
+                <h3>Independent Researcher</h3>
+
+                <span class="entry-date">
+                    September 2026 – Present
+                </span>
+
+            </div>
+
+            <p class="entry-institution">
+                Research Collaboration |
+                BRAC University &amp; North South University
+            </p>
+
+            <p class="entry-location">
+                Dhaka, Bangladesh
+            </p>
+
+            <ul>
+
+                <li>
+                    Conducting collaborative research on
+                    agentic AI and question-answering-based
+                    methods for improving automated
+                    chest X-ray report generation.
+                </li>
+
+                <li>
+                    Investigating novel LLM-as-a-Judge
+                    evaluation methods to assess the
+                    clinical accuracy, completeness,
+                    and factual consistency of
+                    AI-generated radiology reports.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- GRADUATE RESEARCH ASSISTANT -->
+
+    <div class="background-entry research-entry">
+
+        <img
+            src="logos/brac.png"
+            class="background-logo"
+            alt="BRAC University Logo"
+        >
+
+        <div>
+
+            <div class="entry-heading">
+
+                <h3>Graduate Research Assistant</h3>
+
+                <span class="entry-date">
+                    June 2025 – December 2025
+                </span>
+
+            </div>
+
+            <p class="entry-institution">
+                BRAC University
+            </p>
+
+            <p class="entry-location">
+                Dhaka, Bangladesh
+            </p>
+
+            <ul>
+
+                <li>
+                    Explored the development of a wearable
+                    sensing device for non-invasive
+                    photoplethysmography (PPG) acquisition,
+                    coronary artery disease (CAD) detection,
+                    and coronary artery blockage
+                    percentage estimation.
+                </li>
+
+                <li>
+                    Worked on a brain-computer interface
+                    (BCI)-driven neural rehabilitation
+                    system, focusing on EEG/EMG signal
+                    acquisition and processing for
+                    controlling soft robotic gloves
+                    for neural rehabilitation.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- UNDERGRADUATE RESEARCH -->
+
+    <div class="background-entry research-entry">
+
+        <img
+            src="logos/buet.png"
+            class="background-logo"
+            alt="BUET Logo"
+        >
+
+        <div>
+
+            <div class="entry-heading">
+
+                <h3>Undergraduate Research Student</h3>
+
+                <span class="entry-date">
+                    July 2023 – July 2024
+                </span>
+
+            </div>
+
+            <p class="entry-institution">
+                mHealth Research Group, BUET
+            </p>
+
+            <p class="entry-location">
+                Dhaka, Bangladesh
+            </p>
+
+            <ul>
+
+                <li>
+                    Developed a novel pipeline for
+                    generating report templates from
+                    chest X-ray images as a
+                    report-generation aid for radiologists.
+                </li>
+
+                <li>
+                    Collaborated with radiologists
+                    from various hospitals to understand
+                    clinical reporting workflows,
+                    medical image storage, and
+                    chest X-ray image analysis.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         CURRICULUM VITAE
+         ======================================== -->
+
+    <div class="cv-banner">
+
+        <div>
+
+            <h3>Curriculum Vitae</h3>
+
+            <p>
+                Explore my complete academic background,
+                research projects, publications,
+                technical skills, and achievements.
+            </p>
+
+        </div>
+
+        <a href="cv.html" class="cv-button">
+            View Full CV ↗
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================
+     INTRODUCTION & RESEARCH MOTIVATION
+     ======================================== -->
+
+<section class="intro" id="motivation">
+
+    <div class="section-heading">
+
+        <small class="eyebrow">
+            02 / Research Motivation
+        </small>
+
+        <h2>
+            Introduction and Research/Engineering Motivation
+        </h2>
+
+    </div>
+
+    <div class="intro-layout">
+
+        <div class="intro-copy">
+
+            <h3>What drives my research</h3>
+
+            <p>
+                Growing up in Bangladesh, I have witnessed
+                firsthand how limited resources and access
+                to advanced medical technologies can impact
+                healthcare delivery. These experiences have
+                shaped my research philosophy: accessibility
+                should not be an afterthought, but a fundamental
+                design constraint that drives innovation.
+            </p>
+
+
+            <h3>From sensing to physical interaction</h3>
+
+            <p>
+                With a foundation in Biomedical Engineering
+                from Bangladesh University of Engineering and
+                Technology (BUET), my research explores the
+                development of non-invasive, adaptive, and
+                conformable interfaces that enable meaningful
+                interactions between the human body and
+                intelligent machines. My work spans flexible
+                and wearable sensors, biomedical instrumentation,
+                intelligent IoT systems, brain-computer interfaces,
+                soft robotics, and healthcare AI.
+            </p>
+
+            <p>
+                From developing Velostat-based maternal
+                monitoring systems and fetal auscultation
+                sensors to exploring conformable optical sensing
+                for cardiovascular assessment and brain-controlled
+                soft robotic systems for motor rehabilitation,
+                I am fascinated by the process of transforming
+                biological signals into actionable information
+                and physical interactions.
+            </p>
+
+
+            <h3>Intelligence for healthcare</h3>
+
+            <p>
+                Alongside hardware development, I explore deep
+                learning, predictive modeling, multimodal
+                learning, and biomedical signal and image
+                processing. My research involves leveraging
+                CNNs, Vision-Language Models, and emerging
+                learning architectures for disease detection,
+                localization, automated clinical report
+                generation, and reliable AI-assisted diagnostics.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================
+     TEMPORARY RESEARCH NAVIGATION
+     ======================================== -->
+
+<section class="future-links"
+         id="work"
+         aria-label="Research navigation">
+
+    <a href="https://sites.google.com/view/tasmia-rahman-aanika-portfolio/home">
+
+        Explore my existing research portfolio →
+
+    </a>
+
+</section>
+
 </main>
+
 </body>
+
 </html>
